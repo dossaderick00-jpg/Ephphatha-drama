@@ -72,21 +72,16 @@
       const password = document.getElementById('password').value;
       const message = document.getElementById('message');
 
-      message.textContent = 'Connexion en cours...';
+const { data, error } = await supabaseClient.auth.signInWithPassword({
+  email: email,
+  password: password
+});
 
-      const { data, error } = await supabaseClient.auth.signInWithPassword({
-        email: email,
-        password: password
-      });
-
-     if (error) {
+if (error) {
   message.textContent = 'Erreur Supabase : ' + error.message;
   return;
 }
-      }
 
-      message.textContent = 'Connexion réussie ! Préparation de ton espace...';
-    });
+message.textContent = 'Connexion réussie ! Préparation de ton espace...';    });
   </script>
-</body>
-</html>
+
