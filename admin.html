@@ -201,13 +201,14 @@ if (fichier) {
 
   afficheUrl = urlData.publicUrl;
 }
-  const film = {
-    titre: document.getElementById('titre').value.trim(),
-    description: document.getElementById('description').value.trim(),
-    categorie: document.getElementById('categorie').value,
-  affiche_url: afficheUrl,
-  };
 
+   const film = {
+  titre: document.getElementById('titre').value.trim(),
+  description: document.getElementById('description').value.trim(),
+  categorie: document.getElementById('categorie').value,
+  affiche_url: afficheUrl,
+  video_url: document.getElementById('video_url').value.trim() || null
+};
   const { data: sessionData } = await supabaseClient.auth.getSession();
 
   if (!sessionData.session) {
