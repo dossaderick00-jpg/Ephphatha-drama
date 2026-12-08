@@ -236,7 +236,28 @@ async function chargerFilms() {
     const description = document.createElement('p');
     description.textContent = film.description || 'Aucune description';
 
-    carte.append(titre, categorie, description);
+const boutonSupprimer = document.createElement('button');
+boutonSupprimer.textContent = 'SUPPRIMER';
+boutonSupprimer.style.cssText = 'background:#b22222;color:white;padding:10px 16px;border:0;border-radius:5px;cursor:pointer;';
+
+boutonSupprimer.addEventListener('click', async function() {
+  if (!confirm('Veux-tu vraiment supprimer ce film ?')) return;
+
+  const { error } = await supabaseClient
+    .from('films')
+    .delete()
+    .eq('id', film.id);
+
+  if (error) {
+    alert('Erreur : ' + error.message);
+    return;
+  }
+
+  alert('Film supprimé avec succès !');
+  chargerFilms();
+});
+
+   carte.append(titre, categorie, description, boutonSupprimer);
     liste.appendChild(carte);
   });
 }
