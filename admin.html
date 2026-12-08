@@ -2,104 +2,115 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Administration - EPHPHATHA DRAME</title>
-
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #080808;
-      color: white;
-      font-family: Arial, sans-serif;
-    }
-
-    .connexion {
-      width: 85%;
-      max-width: 400px;
-      padding: 30px;
-      background: #171717;
-      border: 1px solid #c9a227;
-      border-radius: 15px;
-      text-align: center;
-    }
-
-    h1 { color: #d4af37; }
-
-    input, button {
-      box-sizing: border-box;
-      width: 100%;
-      padding: 13px;
-      margin: 10px 0;
-      border-radius: 7px;
-      font-size: 16px;
-    }
-
-    input { border: 1px solid #777; }
-
-    button {
-      background: #d4af37;
-      border: none;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    #message { color: #ffcc66; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Administration EPHPHATHA DRAME</title>
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+.cadre {
+  width: 85%;
+  max-width: 400px;
+  padding: 30px;
+  background: #171717;
+  border: 1px solid #d4af37;
+  border-radius: 15px;
+  text-align: center;
+}
+h1 { color: #d4af37; }
+input, button {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 13px;
+  margin: 10px 0;
+  border-radius: 7px;
+  font-size: 16px;
+}
+input { border: 1px solid #777; }
+button {
+  background: #d4af37;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+#message { color: #ffcc66; }
+</style>
 </head>
-
 <body>
-  <div class="connexion">
-    <h1>EPHPHATHA DRAME</h1>
-    <h2>Espace administrateur</h2>
-    <p>Connecte-toi pour gérer les films.</p>
+<div class="cadre">
+<h1>EPHPHATHA DRAME</h1>
+<h2>Espace administrateur</h2>
+<p>Connecte-toi pour gérer les films.</p>
 
-    <form id="loginForm">
-      <input id="email" type="email"
-        placeholder="Adresse e-mail" required>
+<form id="loginForm">
+<input id="email" type="email" placeholder="Adresse e-mail" required>
+<input id="password" type="password" placeholder="Mot de passe" required>
+<button type="submit">Se connecter</button>
+</form>
 
-      <input id="password" type="password"
-        placeholder="Mot de passe" required>
+<button type="button" id="forgot">Mot de passe oublié ?</button>
+<p id="message"></p>
+</div>
 
-      <button type="submit">Se connecter</button>
-    </form>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const supabaseClient = window.supabase.createClient(
+  'https://cvibbtbtlnslglsiijln.supabase.co',
+  'sb_publishable_wX5JKmccB05SNvUrVuYfcQ_GOEspYta'
+);
 
-    <p id="message"></p>
-  </div>
+const message = document.getElementById('message');
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+document.getElementById('loginForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
 
-  <script>
-    const supabaseClient = window.supabase.createClient(
-      'https://cvibbtbtlnslglsiijln.supabase.co',
-      'sb_publishable_wX5JKmccB05SNvUrVuYfcQ_GOEspYta'
-    );
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
 
-    document.getElementById('loginForm').addEventListener('submit', async function(e) {
-      e.preventDefault();
+  message.textContent = 'Connexion en cours...';
 
-      const email = document.getElementById('email').value.trim();
-      const password = document.getElementById('password').value;
-      const message = document.getElementById('message');
+  const { error } = await supabaseClient.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
 
-      message.textContent = 'Connexion en cours...';
+  if (error) {
+    message.textContent = 'Erreur Supabase : ' + error.message;
+    return;
+  }
 
-      const { data, error } = await supabaseClient.auth.signInWithPassword({
-        email: email,
-        password: password
-      });
+  message.textContent = 'Connexion réussie ! Bienvenue.';
+});
 
-      if (error) {
-        message.textContent = 'Erreur Supabase : ' + error.message;
-        return;
-      }
+document.getElementById('forgot').addEventListener('click', async function() {
+  const email = document.getElementById('email').value.trim();
 
-      message.textContent = 'Connexion réussie ! Bienvenue dans EPHPHATHA DRAME.';
-    });
-  </script>
+  if (!email) {
+    message.textContent = 'Entre d’abord ton adresse e-mail.';
+    return;
+  }
+
+  message.textContent = 'Envoi en cours...';
+
+  const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+    redirectTo: 'https://dossaderick00-jpg.github.io/Ephphatha-drama/reset-password.html'
+  });
+
+  if (error) {
+    message.textContent = 'Erreur : ' + error.message;
+    return;
+  }
+
+  message.textContent = 'E-mail envoyé ! Consulte ta boîte Gmail.';
+});
+</script>
 </body>
 </html>
