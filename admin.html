@@ -79,9 +79,10 @@
         password: password
       });
 
-      if (error) {
-        message.textContent = 'Erreur : vérifie ton e-mail et ton mot de passe.';
-        return;
+     if (error) {
+  message.textContent = 'Erreur Supabase : ' + error.message;
+  return;
+}
       }
 
       message.textContent = 'Connexion réussie ! Préparation de ton espace...';
