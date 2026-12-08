@@ -64,5 +64,72 @@ footer{text-align:center;padding:25px;color:#bbb;border-top:1px solid #55451d;ma
 <p>CAMP DE PRIÈRE EPHPHATHA</p>
 <p>Lieu de la restauration des âmes</p>
 </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const supabaseClient = window.supabase.createClient(
+  'https://cvibbtbtlnslglsiijln.supabase.co',
+  'sb_publishable_wX5JKmccB05SNvUrVuYfcQ_GOEspYta'
+);
+
+async function chargerFilms() {
+  const { data, error } = await supabaseClient
+    .from('films')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    console.error('Erreur de chargement :', error.message);
+    return;
+  }
+
+  if (!data || data.length === 0) return;
+
+  const categories = {
+    africain: 'africains',
+    biblique: 'bibliques',
+    serie: 'series'
+  };
+
+  Object.entries(categories).forEach(([categorie, sectionId]) => {
+    const section = document.getElementById(sectionId);
+    if (!section) return;
+
+    const liste = section.querySelector('.films');
+    if (!liste) return;
+
+    const films = data.filter(f => f.categorie === categorie);
+    if (films.length === 0) return;
+
+    liste.innerHTML = '';
+
+    films.forEach(film => {
+      const carte = document.createElement('div');
+      carte.className = 'film';
+
+      if (film.affiche_url) {
+        const image = document.createElement('img');
+        image.src = film.affiche_url;
+        image.alt = film.titre;
+        image.style.width = '100%';
+        image.style.borderRadius = '10px';
+        carte.appendChild(image);
+      }
+
+      const titre = document.createElement('h3');
+      titre.textContent = film.titre;
+
+      const description = document.createElement('p');
+      description.textContent = film.description || '';
+
+      carte.append(titre, description);
+      liste.appendChild(carte);
+    });
+  });
+}
+
+chargerFilms();
+</script>  
 </body>
 </html>
