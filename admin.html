@@ -156,6 +156,42 @@
     <p id="filmMessage"></p>
   </form>
 </section>
+
+<script>
+document.getElementById('filmForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const message = document.getElementById('filmMessage');
+  message.textContent = 'Enregistrement en cours...';
+
+  const film = {
+    titre: document.getElementById('titre').value.trim(),
+    description: document.getElementById('description').value.trim(),
+    categorie: document.getElementById('categorie').value,
+    affiche_url: document.getElementById('affiche_url').value.trim() || null,
+    video_url: document.getElementById('video_url').value.trim() || null
+  };
+
+  const { data: sessionData } = await supabaseClient.auth.getSession();
+
+  if (!sessionData.session) {
+    message.textContent = 'Ta connexion administrateur a expiré. Reconnecte-toi.';
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from('films')
+    .insert([film]);
+
+  if (error) {
+    message.textContent = 'Erreur : ' + error.message;
+    return;
+  }
+
+  message.textContent = 'Film enregistré avec succès !';
+  document.getElementById('filmForm').reset();
+});
+</script>
 </body>
 </html>
 
