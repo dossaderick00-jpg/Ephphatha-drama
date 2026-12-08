@@ -276,27 +276,34 @@ boutonModifier.textContent = 'MODIFIER';
 boutonModifier.style.cssText = 'background:#d6aa45;color:#111;padding:10px 16px;border:0;border-radius:5px;cursor:pointer;margin-right:8px;';
 
 boutonModifier.addEventListener('click', async function() {
-  const nouveauTitre = prompt('Nouveau titre du film :', film.titre);
-  if (nouveauTitre === null || !nouveauTitre.trim()) return;
 
-  const nouvelleDescription = prompt('Nouvelle description :', film.description || '');
-  if (nouvelleDescription === null) return;
+const nouveauTitre = prompt('Nouveau titre du film :', film.titre);
+if (nouveauTitre === null || !nouveauTitre.trim()) return;
 
-  const { error } = await supabaseClient
-    .from('films')
-    .update({
-      titre: nouveauTitre.trim(),
-      description: nouvelleDescription.trim()
-    })
-    .eq('id', film.id);
+const nouvelleDescription = prompt('Nouvelle description :', film.description || '');
+if (nouvelleDescription === null) return;
 
-  if (error) {
-    alert('Erreur : ' + error.message);
-    return;
-  }
+const nouveauLienVideo = prompt('Nouveau lien de la vidéo YouTube :', film.video_url || '');
+if (nouveauLienVideo === null) return;
 
-  alert('Film modifié avec succès !');
-  chargerFilms();
+const { error } = await supabaseClient
+  .from('films')
+  .update({
+    titre: nouveauTitre.trim(),
+    description: nouvelleDescription.trim(),
+    video_url: nouveauLienVideo.trim() || null
+  })
+  .eq('id', film.id);
+
+if (error) {
+  alert('Erreur : ' + error.message);
+  return;
+}
+
+alert('Film modifié avec succès !');
+chargerFilms();
+});
+  
 });
 
 const boutonSupprimer = document.createElement('button');
