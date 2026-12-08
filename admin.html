@@ -176,13 +176,36 @@ document.getElementById('filmForm').addEventListener('submit', async function(e)
 
   const message = document.getElementById('filmMessage');
   message.textContent = 'Enregistrement en cours...';
+const fichier = document.getElementById('affiche_file').files[0];
+let afficheUrl = document.getElementById('affiche_url').value.trim() || null;
 
+if (fichier) {
+  message.textContent = 'Envoi de l’affiche en cours...';
+
+  const nomFichier = Date.now() + '-' + fichier.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+
+  const { data: uploadData, error: uploadError } = await supabaseClient
+    .storage
+    .from('affiches-films')
+    .upload(nomFichier, fichier);
+
+  if (uploadError) {
+    message.textContent = 'Erreur affiche : ' + uploadError.message;
+    return;
+  }
+
+  const { data: urlData } = supabaseClient
+    .storage
+    .from('affiches-films')
+    .getPublicUrl(uploadData.path);
+
+  afficheUrl = urlData.publicUrl;
+}
   const film = {
     titre: document.getElementById('titre').value.trim(),
     description: document.getElementById('description').value.trim(),
     categorie: document.getElementById('categorie').value,
-   affiche_url: afficheUrl,
-    video_url: document.getElementById('video_url').value.trim() || null
+  affiche_url: afficheUrl,
   };
 
   const { data: sessionData } = await supabaseClient.auth.getSession();
