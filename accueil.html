@@ -177,7 +177,44 @@ carte.append(image,infos);
 
 return carte;
 }
+function afficherVedette(){
+  const zone = document.getElementById('film-vedette');
+  zone.innerHTML = '';
 
+  if(tousLesFilms.length === 0){
+    zone.textContent = 'Aucun film disponible.';
+    return;
+  }
+
+  const film = tousLesFilms[0];
+
+  const image = document.createElement('img');
+  image.src = film.affiche_url || '';
+  image.alt = film.titre;
+  image.style.cssText = 'width:220px;height:300px;object-fit:cover;border-radius:8px;';
+
+  const infos = document.createElement('div');
+  infos.style.cssText = 'flex:1;min-width:220px;color:white;';
+
+  const titre = document.createElement('h2');
+  titre.textContent = film.titre;
+  titre.style.color = '#e5bd55';
+
+  const description = document.createElement('p');
+  description.textContent = film.description || 'Découvrez ce film sur EPHPHATHA DRAME.';
+
+  const bouton = document.createElement('button');
+  bouton.className = 'gold-btn';
+  bouton.textContent = film.video_url ? '▶ REGARDER MAINTENANT' : 'VIDÉO BIENTÔT DISPONIBLE';
+  bouton.disabled = !film.video_url;
+
+  if(film.video_url){
+    bouton.onclick = () => ouvrirLecteur(film.video_url);
+  }
+
+  infos.append(titre, description, bouton);
+  zone.append(image, infos);
+}
 function afficherFilms(){
 const recherche = document.getElementById('recherche').value.toLowerCase().trim();
 
@@ -232,6 +269,7 @@ return;
 }
 
 tousLesFilms = data || [];
+afficherVedette();
 afficherFilms();
 }
 
