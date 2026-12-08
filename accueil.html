@@ -93,7 +93,10 @@ CAMP DE PRIÈRE EPHPHATHA DRAME
 <button data-cat="biblique">Films bibliques</button>
 <button data-cat="serie">Séries</button>
 </div>
-
+<section class="section" id="recents">
+  <h2>🆕 Films récemment ajoutés</h2>
+  <div class="films" id="liste-recents"></div>
+</section>
 <div id="catalogue">
 <div class="section" id="africains">
 <h2>🎬 Films africains</h2>
@@ -214,6 +217,18 @@ function afficherVedette(){
 
   infos.append(titre, description, bouton);
   zone.append(image, infos);
+}function afficherRecents(){
+  const zone = document.getElementById('liste-recents');
+  zone.innerHTML = '';
+
+  const derniersFilms = tousLesFilms.slice(0, 6);
+
+  derniersFilms.forEach(film => {
+    zone.appendChild(creerCarte(film));
+  });
+
+  document.getElementById('recents').style.display =
+    derniersFilms.length > 0 ? 'block' : 'none';
 }
 function afficherFilms(){
 const recherche = document.getElementById('recherche').value.toLowerCase().trim();
@@ -271,7 +286,7 @@ return;
 tousLesFilms = data || [];
 afficherVedette();
 afficherFilms();
-}
+}afficherRecents();
 
 document.getElementById('recherche').addEventListener('input',afficherFilms);
 
