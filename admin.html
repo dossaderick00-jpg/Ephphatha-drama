@@ -126,6 +126,36 @@
       message.textContent = 'E-mail envoyé ! Consulte ta boîte Gmail.';
     });
   </script>
+
+<section style="background:#202020;color:white;padding:25px;margin:25px auto;max-width:600px;border:1px solid #d6aa45;border-radius:12px;">
+  <h2 style="color:#d6aa45;text-align:center;">GESTION DES FILMS</h2>
+  <form id="filmForm">
+    <label>Titre du film</label>
+    <input id="titre" type="text" required placeholder="Nom du film" style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+
+    <label>Description</label>
+    <textarea id="description" placeholder="Description du film" style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;"></textarea>
+
+    <label>Catégorie</label>
+    <select id="categorie" required style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+      <option value="">Choisir une catégorie</option>
+      <option value="africain">Films africains</option>
+      <option value="biblique">Films bibliques</option>
+      <option value="serie">Séries</option>
+    </select>
+
+    <label>Lien de l'affiche (facultatif)</label>
+    <input id="affiche_url" type="url" placeholder="https://..." style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+
+    <label>Lien de la vidéo (facultatif pour le moment)</label>
+    <input id="video_url" type="url" placeholder="https://..." style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+
+    <button type="submit" style="width:100%;padding:14px;background:#d6aa45;border:0;font-weight:bold;cursor:pointer;">
+      ENREGISTRER LE FILM
+    </button>
+    <p id="filmMessage"></p>
+  </form>
+</section>
 </body>
 </html>
 
