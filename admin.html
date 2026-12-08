@@ -261,7 +261,13 @@ async function chargerFilms() {
 
     const categorie = document.createElement('p');
     categorie.textContent = 'Catégorie : ' + film.categorie;
-
+if (film.affiche_url) {
+  const affiche = document.createElement('img');
+  affiche.src = film.affiche_url;
+  affiche.alt = film.titre;
+  affiche.style.cssText = 'width:150px;height:200px;object-fit:cover;border-radius:8px;margin:10px 0;';
+  carte.appendChild(affiche);
+}
     const description = document.createElement('p');
     description.textContent = film.description || 'Aucune description';
 
