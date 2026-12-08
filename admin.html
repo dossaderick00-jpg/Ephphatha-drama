@@ -236,6 +236,34 @@ async function chargerFilms() {
     const description = document.createElement('p');
     description.textContent = film.description || 'Aucune description';
 
+const boutonModifier = document.createElement('button');
+boutonModifier.textContent = 'MODIFIER';
+boutonModifier.style.cssText = 'background:#d6aa45;color:#111;padding:10px 16px;border:0;border-radius:5px;cursor:pointer;margin-right:8px;';
+
+boutonModifier.addEventListener('click', async function() {
+  const nouveauTitre = prompt('Nouveau titre du film :', film.titre);
+  if (nouveauTitre === null || !nouveauTitre.trim()) return;
+
+  const nouvelleDescription = prompt('Nouvelle description :', film.description || '');
+  if (nouvelleDescription === null) return;
+
+  const { error } = await supabaseClient
+    .from('films')
+    .update({
+      titre: nouveauTitre.trim(),
+      description: nouvelleDescription.trim()
+    })
+    .eq('id', film.id);
+
+  if (error) {
+    alert('Erreur : ' + error.message);
+    return;
+  }
+
+  alert('Film modifié avec succès !');
+  chargerFilms();
+});
+
 const boutonSupprimer = document.createElement('button');
 boutonSupprimer.textContent = 'SUPPRIMER'; 
 boutonSupprimer.style.cssText = 'background:#b22222;color:white;padding:10px 16px;border:0;border-radius:5px;cursor:pointer;';
@@ -257,7 +285,7 @@ boutonSupprimer.addEventListener('click', async function() {
   chargerFilms();
 });
 
-   carte.append(titre, categorie, description, boutonSupprimer);
+ carte.append(titre, categorie, description, boutonModifier, boutonSupprimer); 
     liste.appendChild(carte);
   });
 }
