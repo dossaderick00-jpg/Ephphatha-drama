@@ -99,6 +99,9 @@ CAMP DE PRIÈRE EPHPHATHA DRAME
 <section class="section" id="recents">
   <h2>🆕 Films récemment ajoutés</h2>
   <div class="films" id="liste-recents"></div>
+</section><section class="section" id="section-favoris">
+  <h2>❤️ MES FAVORIS</h2>
+  <div class="films" id="liste-favoris"></div>
 </section>
 <div id="catalogue">
 <div class="section" id="africains">
@@ -173,7 +176,7 @@ boutonFavori.onclick = () => {
   }
 
   localStorage.setItem('ephphatha_favoris', JSON.stringify(liste));
-};
+};afficherFavoris();
 infos.className = 'film-info';
 
 const titre = document.createElement('h3');
@@ -249,6 +252,23 @@ function afficherVedette(){
 
   document.getElementById('recents').style.display =
     derniersFilms.length > 0 ? 'block' : 'none';
+}function afficherFavoris(){
+  const zone = document.getElementById('liste-favoris');
+  const section = document.getElementById('section-favoris');
+
+  zone.innerHTML = '';
+
+  const favoris = JSON.parse(localStorage.getItem('ephphatha_favoris') || '[]');
+
+  const filmsFavoris = tousLesFilms.filter(film =>
+    favoris.includes(film.id)
+  );
+
+  filmsFavoris.forEach(film => {
+    zone.appendChild(creerCarte(film));
+  });
+
+  section.style.display = filmsFavoris.length > 0 ? 'block' : 'none';
 }
 function afficherFilms(){
 const recherche = document.getElementById('recherche').value.toLowerCase().trim();
@@ -307,6 +327,7 @@ tousLesFilms = data || [];
 afficherVedette();
 afficherFilms();
 afficherRecents();
+  afficherFavoris();
 }
 
 document.getElementById('recherche').addEventListener('input',afficherFilms);
