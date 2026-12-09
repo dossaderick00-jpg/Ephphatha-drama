@@ -308,13 +308,16 @@ nombre++;
 }
 });
 
-document.querySelectorAll('.section').forEach(section => {
-const cat = section.id === 'africains' ? 'africain' :
-section.id === 'bibliques' ? 'biblique' : 'serie';
 
-section.style.display =
-(categorieActive === 'tous' || categorieActive === cat) ? 'block' : 'none';
-});
+document.getElementById('africains').style.display =
+  (categorieActive === 'tous' || categorieActive === 'africain') ? 'block' : 'none';
+
+document.getElementById('bibliques').style.display =
+  (categorieActive === 'tous' || categorieActive === 'biblique') ? 'block' : 'none';
+
+document.getElementById('series').style.display =
+  (categorieActive === 'tous' || categorieActive === 'serie') ? 'block' : 'none';
+
 
 document.getElementById('message').textContent =
 nombre === 0 ? 'Aucun film trouvé pour cette recherche.' : '';
