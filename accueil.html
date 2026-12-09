@@ -155,7 +155,25 @@ image.onerror = () => {
 image.style.display = 'none';
 };
 
-const infos = document.createElement('div');
+const infos = document.createElement('div');const favoris = JSON.parse(localStorage.getItem('ephphatha_favoris') || '[]');
+
+const boutonFavori = document.createElement('button');
+boutonFavori.textContent = favoris.includes(film.id) ? '⭐ Retirer des favoris' : '☆ Ajouter aux favoris';
+boutonFavori.style.cssText = 'width:100%;padding:10px;margin:8px 0;background:#292929;color:#e5bd55;border:1px solid #705722;border-radius:5px;cursor:pointer;';
+
+boutonFavori.onclick = () => {
+  let liste = JSON.parse(localStorage.getItem('ephphatha_favoris') || '[]');
+
+  if(liste.includes(film.id)){
+    liste = liste.filter(id => id !== film.id);
+    boutonFavori.textContent = '☆ Ajouter aux favoris';
+  }else{
+    liste.push(film.id);
+    boutonFavori.textContent = '⭐ Retirer des favoris';
+  }
+
+  localStorage.setItem('ephphatha_favoris', JSON.stringify(liste));
+};
 infos.className = 'film-info';
 
 const titre = document.createElement('h3');
@@ -178,8 +196,7 @@ if(film.video_url){
 bouton.onclick = () => ouvrirLecteur(film.video_url);
 }
 
-infos.append(titre,categorie,description,bouton);
-carte.append(image,infos);
+infos.append(titre,categorie,description,boutonFavori,bouton);
 
 return carte;
 }
