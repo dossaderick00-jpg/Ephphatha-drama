@@ -148,61 +148,72 @@ let tousLesFilms = [];
 let categorieActive = 'tous';
 
 function creerCarte(film){
-const carte = document.createElement('div');
-carte.className = 'film';
+  const carte = document.createElement('div');
+  carte.className = 'film';
 
-const image = document.createElement('img');
-image.src = film.affiche_url || '';
-image.alt = film.titre;
-image.onerror = () => {
-image.style.display = 'none';
-};
+  const image = document.createElement('img');
+  image.src = film.affiche_url || '';
+  image.alt = film.titre;
+  image.onerror = () => {
+    image.style.display = 'none';
+  };
 
-const infos = document.createElement('div');const favoris = JSON.parse(localStorage.getItem('ephphatha_favoris') || '[]');
+  const infos = document.createElement('div');
+  infos.className = 'film-info';
 
-const boutonFavori = document.createElement('button');
-boutonFavori.textContent = favoris.includes(film.id) ? '⭐ Retirer des favoris' : '☆ Ajouter aux favoris';
-boutonFavori.style.cssText = 'width:100%;padding:10px;margin:8px 0;background:#292929;color:#e5bd55;border:1px solid #705722;border-radius:5px;cursor:pointer;';
+  const titre = document.createElement('h3');
+  titre.textContent = film.titre;
 
-boutonFavori.onclick = () => {
-  let liste = JSON.parse(localStorage.getItem('ephphatha_favoris') || '[]');
+  const categorie = document.createElement('small');
+  categorie.textContent =
+    film.categorie === 'africain' ? 'FILM AFRICAIN' :
+    film.categorie === 'biblique' ? 'FILM BIBLIQUE' : 'SÉRIE';
 
-  if(liste.includes(film.id)){
-    liste = liste.filter(id => id !== film.id);
-    boutonFavori.textContent = '☆ Ajouter aux favoris';
-  }else{
-    liste.push(film.id);
-    boutonFavori.textContent = '⭐ Retirer des favoris';
+  const description = document.createElement('p');
+  description.textContent = film.description || 'Découvrez ce film.';
+
+  const boutonFavori = document.createElement('button');
+  const favoris = JSON.parse(localStorage.getItem('ephphatha_favoris') || '[]');
+
+  boutonFavori.textContent = favoris.includes(film.id)
+    ? '⭐ Retirer des favoris'
+    : '☆ Ajouter aux favoris';
+
+  boutonFavori.style.cssText =
+    'width:100%;padding:10px;margin:8px 0;background:#292929;color:#e5bd55;border:1px solid #705722;border-radius:5px;cursor:pointer;';
+
+  boutonFavori.onclick = () => {
+    let liste = JSON.parse(localStorage.getItem('ephphatha_favoris') || '[]');
+
+    if(liste.includes(film.id)){
+      liste = liste.filter(id => id !== film.id);
+    }else{
+      liste.push(film.id);
+    }
+
+    localStorage.setItem('ephphatha_favoris', JSON.stringify(liste));
+    afficherFavoris();
+    afficherFilms();
+    afficherRecents();
+  };
+
+  const bouton = document.createElement('button');
+  bouton.className = 'watch';
+  bouton.textContent = film.video_url
+    ? '▶ REGARDER LE FILM'
+    : 'VIDÉO BIENTÔT DISPONIBLE';
+  bouton.disabled = !film.video_url;
+
+  if(film.video_url){
+    bouton.onclick = () => ouvrirLecteur(film.video_url);
   }
 
-  localStorage.setItem('ephphatha_favoris', JSON.stringify(liste));
-};afficherFavoris();
-infos.className = 'film-info';
+  infos.append(titre, categorie, description, boutonFavori, bouton);
+  carte.append(image, infos);
 
-const titre = document.createElement('h3');
-titre.textContent = film.titre;
-
-const categorie = document.createElement('small');
-categorie.textContent =
-film.categorie === 'africain' ? 'FILM AFRICAIN' :
-film.categorie === 'biblique' ? 'FILM BIBLIQUE' : 'SÉRIE';
-
-const description = document.createElement('p');
-description.textContent = film.description || 'Découvrez ce film.';
-
-const bouton = document.createElement('button');
-bouton.className = 'watch';
-bouton.textContent = film.video_url ? '▶ REGARDER LE FILM' : 'VIDÉO BIENTÔT DISPONIBLE';
-bouton.disabled = !film.video_url;
-
-if(film.video_url){
-bouton.onclick = () => ouvrirLecteur(film.video_url);
+  return carte;
 }
 
-infos.append(titre,categorie,description,boutonFavori,bouton);
-
-return carte;
-}
 function afficherVedette(){
   const zone = document.getElementById('film-vedette');
   zone.innerHTML = '';
